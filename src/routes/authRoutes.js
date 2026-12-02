@@ -10,7 +10,7 @@ import { createRateLimiter } from "../middlewares/securityMiddlewares.js";
 import { handleError } from "../utils/responseUtils.js";
 import { StatusCodes } from "http-status-codes";
 const authRateLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 10, message: "Too many authentication attempts" });
-const contactRateLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 20, message: "Too many contact submissions" });
+const contactRateLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 5, message: "Too many contact submissions" });
 const providerSetupOnly = (req, res, next) => {
   const configuredKey = process.env.PROVIDER_SETUP_KEY;
   const requestKey = req.get("x-provider-setup-key");

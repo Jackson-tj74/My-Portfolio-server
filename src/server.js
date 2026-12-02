@@ -143,6 +143,9 @@ app.use("/api/v1", (_req, res) => {
 // Root health check
 app.get("/", (_req, res) => {
   return handleSuccess(res, StatusCodes.OK, "WELCOME MY PORTFOLIO", {});
+// Health check endpoint
+app.get("/healthz", (_req, res) => {
+  return res.json({ status: "ok" });
 });
 
 // 404 for all other unmatched routes (was previously returning 200 for any GET)
